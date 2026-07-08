@@ -18,11 +18,9 @@ def main():
     storage = "data/storage_state.json"
 
     logger.info("启动浏览器用于登录（请勿关闭弹出的浏览器窗口）")
+    from anti_bot import build_launch_kwargs
     with sync_playwright() as p:
-        browser = p.chromium.launch(
-            headless=False,
-            args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
-        )
+        browser = p.chromium.launch(**build_launch_kwargs(config, headless=False))
         ctx = browser.new_context(viewport={"width": 1280, "height": 900})
         page = ctx.new_page()
         page.goto("https://www.douyin.com/", wait_until="domcontentloaded")

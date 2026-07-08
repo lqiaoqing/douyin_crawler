@@ -35,14 +35,32 @@ STEALTH_JS = (
 STORAGE_STATE = "data/storage_state.json"
 
 
+def build_launch_kwargs(config: dict, headless: bool) -> dict:
+    """构造浏览器启动参数。
+
+    优先级：executable_path > channel > 默认(Playwright 自带 Chromium)。
+    指定 executable_path 或 channel 后，无需 `playwright install chromium`，
+    直接用系统已安装的 Chrome / Edge，避免漫长的浏览器下载。
+    """
+    b = config.get("browser", {}) or {}
+    kwargs = {
+        "headless": headless,
+        "args": ["--disable-blink-features=AutomationControlled", "--no-sandbox"],
+    }
+    exe = b.get("executable_path")
+    channel = b.get("channel")
+    if exe:
+        kwargs["executable_path"] = exe
+    elif channel:
+        kwargs["channel"] = channel
+    return kwargs
+
+
 def launch_browser(config: dict):
     """启动 Chromium，返回 (playwright, browser)。"""
     headless = bool(config.get("browser", {}).get("headless", False))
     p = sync_playwright().start()
-    browser = p.chromium.launch(
-        headless=headless,
-        args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
-    )
+    browser = p.chromium.launch(**build_launch_kwargs(config, headless))
     return p, browser
 
 

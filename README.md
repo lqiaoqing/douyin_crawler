@@ -20,6 +20,33 @@ playwright install chromium
 
 > 若使用本机自带 Python，请确保 `python` 命令指向 3.11+。虚拟环境用户先激活 venv 再执行上述命令。
 
+### 💡 不想下载 Playwright 的 Chromium？（更快）
+
+`playwright install chromium` 体积大、国内常很慢。如果你本机**已经装了 Chrome 或 Edge**，可以直接复用，完全跳过这一步：
+
+1. 编辑 `config.yaml`，在 `browser:` 下二选一取消注释：
+   ```yaml
+   browser:
+     channel: msedge        # 用系统 Edge（Win10/11 多数已预装）
+     # channel: chrome      # 或改用系统 Chrome
+     # executable_path: "C:/Program Files/Google/Chrome/Application/chrome.exe"  # 也可直接指定路径
+   ```
+2. 直接运行 `python login.py` / `python scheduler.py` 即可，程序会启动你系统里的浏览器。
+
+> 原理：指定 `channel` 或 `executable_path` 后，Playwright 使用已安装的浏览器，不再要求下载自带 Chromium。
+
+### 💡 仍想下载但嫌慢（换国内镜像）
+
+```bash
+# Windows (PowerShell)
+$env:PLAYWRIGHT_DOWNLOAD_HOST="https://cdn.npmmirror.com/binaries/playwright"
+playwright install chromium
+
+# 或 cmd
+set PLAYWRIGHT_DOWNLOAD_HOST=https://cdn.npmmirror.com/binaries/playwright
+playwright install chromium
+```
+
 ---
 
 ## 二、登录（重要）
@@ -50,6 +77,8 @@ python login.py
 | `sort` | `hot`=最热 / `new`=最新 / `general`=综合 |
 | `max_videos_per_keyword` | 每个关键词最大采集数（控制频率，避免风控） |
 | `browser.headless` | `false`=可见浏览器（便于观察/登录）；无人值守改 `true` |
+| `browser.channel` | 填 `msedge` 或 `chrome`，**直接用系统已装浏览器，无需下载 Playwright Chromium** |
+| `browser.executable_path` | 直接指定 Chrome/Edge 可执行文件路径，效果同上 |
 | `schedule.run_time` | 每日运行时刻，如 `"07:30"` |
 | `schedule.interval_hours` | 填数字则按间隔循环（如 `6`），会覆盖 `run_time` |
 

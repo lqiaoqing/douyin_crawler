@@ -48,6 +48,9 @@ fetch_followers_from_profile:
 # 浏览器与运行节制
 browser:
   headless: false          # 首版建议 false（便于登录/观察）；无人值守每日运行可改 true
+  # 浏览器来源（无需下载 Playwright Chromium 时可设置，二选一；都不填则用 Playwright 自带 Chromium）
+  # channel: msedge       # 用系统已装的 Edge（Win10/11 多数预装）。也可填 chrome
+  # executable_path: "C:/Program Files/Google/Chrome/Application/chrome.exe"  # 或直接指定 Chrome 可执行文件路径
   delay_min: 3             # 每次操作随机延迟下限（秒）
   delay_max: 8             # 每次操作随机延迟上限（秒）
   retry_times: 2           # 单关键词失败重试次数
