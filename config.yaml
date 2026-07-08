@@ -1,0 +1,74 @@
+# ===== 抖音关键词热门视频发现工具 · 配置文件 =====
+# 只需修改本文件即可调整爬取行为；其余代码无需改动。
+# 时间/数字字段如解析失败不会崩溃，会在导出中标记为「解析失败」。
+
+# 搜索关键词（可填多个，例如你的行业词：头疗/养发/加盟）
+keywords:
+  - 头疗
+  - 养发
+  - 加盟
+
+# 标题/描述关键词匹配方式
+# any = 命中任一关键词即保留；all = 需全部命中才保留
+match_mode: any
+
+# 发布时间筛选
+# mode: 24h / 7d / 30d / custom
+# custom 时可用 since_days（最近N天）或 since/until（绝对日期 YYYY-MM-DD）
+time_filter:
+  mode: 7d
+  since_days: null
+  since: null
+  until: null
+
+# 作者粉丝量筛选（首版 best-effort：仅对搜索卡片上「可见粉丝量」生效）
+# enabled: true 开启；min/max 为粉丝数范围（万粉以内 = max: 10000）
+# 若卡片无粉丝量，该视频标记 follower_parse_status=unavailable 且不阻断主流程
+follower_filter:
+  enabled: true
+  min: 0
+  max: 10000
+
+# 点赞数下限（热门阈值）：0 = 不限制；>0 时只保留点赞数达标的视频
+min_likes: 0
+
+# 搜索结果排序
+# hot = 尽量切换到「最热」；new = 尽量切换到「最新」；general = 综合
+sort: hot
+
+# 每个关键词最大采集视频数（控制频率，避免风控）
+max_videos_per_keyword: 100
+
+# 第二阶段功能：访问作者主页补齐粉丝量（首版关闭，开启后请适度）
+fetch_followers_from_profile:
+  enabled: false
+  only_for_candidates: true
+  max_profiles_per_keyword: 30
+
+# 浏览器与运行节制
+browser:
+  headless: false          # 首版建议 false（便于登录/观察）；无人值守每日运行可改 true
+  delay_min: 3             # 每次操作随机延迟下限（秒）
+  delay_max: 8             # 每次操作随机延迟上限（秒）
+  retry_times: 2           # 单关键词失败重试次数
+  scroll_times: 20         # 最多滚动加载轮数
+  no_new_limit: 3          # 连续多少轮无新增视频后停止滚动
+
+# 内置定时循环
+schedule:
+  run_time: "07:30"        # 每日运行时刻（与 interval_hours 二选一）
+  interval_hours: null     # 填数字则按间隔循环（如 6），覆盖 run_time
+
+# 导出配置
+export:
+  formats:
+    - csv
+    - xlsx
+  dir: data/exports
+
+# 日志配置
+logging:
+  file: data/crawler.log
+  level: INFO
+  max_bytes: 5242880       # 单文件 5MB 轮转
+  backup_count: 5

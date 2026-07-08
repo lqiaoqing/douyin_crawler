@@ -1,0 +1,29 @@
+# ===== 环境 & 依赖 =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ===== 运行时数据（含登录态，禁止提交） =====
+data/
+*.db
+*.sqlite
+*.sqlite3
+storage_state.json
+
+# ===== 日志 & 截图 & 快照 =====
+*.log
+screenshots/
+html_snapshots/
+
+# ===== 导出结果（按需人工备份，不进版本库） =====
+exports/
+
+# ===== 系统 & 编辑器 =====
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
